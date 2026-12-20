@@ -40,7 +40,7 @@ public class UserController {
 
         return ResponseEntity.ok(response);
     }
-    
+
     @GetMapping("/users/me")
     public ResponseEntity<String> getCurrentUser(
             @AuthenticationPrincipal UserDetails user) {

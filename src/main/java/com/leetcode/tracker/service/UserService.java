@@ -35,7 +35,7 @@ public class UserService {
             throw new DuplicateResourceException("Email already exists");
         }
 
-        if (userRepository.existsByUsername(user.getUserName())) {
+        if (userRepository.existsByUsername(user.getUsername())) {
             throw new DuplicateResourceException("Username already exists");
         }
 
@@ -81,7 +81,7 @@ public class UserService {
         userEntity.setPassword(
                 passwordEncoder.encode(user.getPassword())
         );
-        userEntity.setUsername(user.getUserName());
+        userEntity.setUsername(user.getUsername());
         return userEntity;
     }
 

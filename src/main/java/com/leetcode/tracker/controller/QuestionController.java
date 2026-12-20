@@ -1,7 +1,45 @@
 package com.leetcode.tracker.controller;
 
-import org.springframework.web.bind.annotation.RestController;
+import com.leetcode.tracker.dto.QuestionDto;
+import com.leetcode.tracker.service.QuestionService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
+@RequestMapping("/api/questions")
 public class QuestionController {
+
+    private final QuestionService questionService;
+
+    public QuestionController(QuestionService questionService) {
+        this.questionService = questionService;
+    }
+
+    @PostMapping
+    public ResponseEntity<QuestionDto> addQuestion(
+            @Valid @RequestBody QuestionDto questionDto,
+            @AuthenticationPrincipal UserDetails userDetails) {
+
+        QuestionDto savedQuestion = questionService.addQuestion(
+                questionDto,
+                userDetails.getUsername()
+        );
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(savedQuestion);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<QuestionDto>> getAllQuestions(
+            @AuthenticationPrincipal UserDetails userDetails){
+        List<QuestionDto> questions =
+                questionService.getAllQuestions(userDetails.getUsername());
+        return ResponseEntity.ok(questions);
+    }
 }

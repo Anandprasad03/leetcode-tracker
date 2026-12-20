@@ -26,6 +26,7 @@ public class Problem {
 
     private String topic;
 
+    @Column(unique = true, nullable = false)
     private String leetcodeUrl;
 
     @OneToMany(mappedBy = "problem")

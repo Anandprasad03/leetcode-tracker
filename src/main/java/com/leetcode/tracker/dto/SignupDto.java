@@ -11,7 +11,7 @@ import lombok.Setter;
 public class SignupDto {
 
     @NotBlank
-    private String userName;
+    private String username;
 
     @NotBlank
     @Size(min = 8, message = "Password must contain at least 8 characters")

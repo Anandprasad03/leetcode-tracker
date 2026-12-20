@@ -30,6 +30,4 @@ public class UserQuestion {
     @ManyToOne
     @JoinColumn(name = "problem_id", nullable = false)
     private Problem problem;
-
-    private LocalDate solvedDate;
 }
