@@ -1,5 +1,6 @@
 package com.leetcode.tracker.service;
 
+import com.leetcode.tracker.dto.AuthResponseDto;
 import com.leetcode.tracker.dto.LoginDto;
 import com.leetcode.tracker.dto.SignupDto;
 import com.leetcode.tracker.dto.UserResponseDto;
@@ -16,13 +17,16 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
 
     public UserService(
             UserRepository userRepository,
-            PasswordEncoder passwordEncoder) {
+            PasswordEncoder passwordEncoder,
+            JwtService jwtService) {
 
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.jwtService = jwtService;
     }
 
     public UserResponseDto createUser(SignupDto user) {
@@ -39,19 +43,32 @@ public class UserService {
         return mapToDto(userResp);
     }
 
-    public UserResponseDto loginUser(LoginDto login) {
+    public AuthResponseDto loginUser(LoginDto login) {
 
         User user = userRepository.findByUsername(login.getUsername());
 
         if (user == null) {
-            throw new ResourceNotFoundException("User not found");
+            throw new IncorrectPasswordException(
+                    "Invalid username or password"
+            );
         }
 
-        if (!passwordEncoder.matches(login.getPassword(), user.getPassword())) {
-            throw new IncorrectPasswordException("Incorrect password");
+        if (!passwordEncoder.matches(
+                login.getPassword(),
+                user.getPassword())) {
+
+            throw new IncorrectPasswordException(
+                    "Invalid username or password"
+            );
         }
 
-        return mapToDto(user);
+        String token = jwtService.generateToken(user.getUsername());
+
+        return new AuthResponseDto(
+                user.getUsername(),
+                user.getEmail(),
+                token
+        );
     }
 
 

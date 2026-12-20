@@ -1,5 +1,6 @@
 package com.leetcode.tracker.controller;
 
+import com.leetcode.tracker.dto.AuthResponseDto;
 import com.leetcode.tracker.dto.LoginDto;
 import com.leetcode.tracker.dto.SignupDto;
 import com.leetcode.tracker.dto.UserResponseDto;
@@ -8,6 +9,8 @@ import com.leetcode.tracker.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -30,14 +33,20 @@ public class UserController {
 
 
     @PostMapping("/users/login")
-    public ResponseEntity<UserResponseDto> login(@Valid @RequestBody LoginDto login) {
-        UserResponseDto user = userService.loginUser(login);
-        return ResponseEntity
-                .status(HttpStatus.OK)
-                .body(user);
+    public ResponseEntity<AuthResponseDto> loginUser(
+            @Valid @RequestBody LoginDto login) {
+
+        AuthResponseDto response = userService.loginUser(login);
+
+        return ResponseEntity.ok(response);
     }
+    
+    @GetMapping("/users/me")
+    public ResponseEntity<String> getCurrentUser(
+            @AuthenticationPrincipal UserDetails user) {
 
-
+        return ResponseEntity.ok(user.getUsername());
+    }
 
 
 
