@@ -69,6 +69,7 @@ src/main/java/com/leetcode/tracker/
 ├── service/
 │   ├── JwtService.java
 │   ├── UserService.java
+│   ├── CustomUserDetailsService.java
 │   └── QuestionService.java
 │
 └── LeetcodeTrackerApplication.java
