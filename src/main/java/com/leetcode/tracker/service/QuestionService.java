@@ -16,6 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 @Service
 public class QuestionService {
@@ -94,6 +95,7 @@ public class QuestionService {
 
     @Transactional
     public void deleteQuestion(String title, UserDetails userDetails) {
+        title=title.toLowerCase();
 
         User user = userRepository.findByUsername(
                 userDetails.getUsername()
@@ -135,9 +137,9 @@ public class QuestionService {
 
         Problem problem = new Problem();
 
-        problem.setTitle(questionDto.getTitle());
-        problem.setDifficulty(questionDto.getDifficulty());
-        problem.setTopic(questionDto.getTopic());
+        problem.setTitle(questionDto.getTitle().toLowerCase());
+        problem.setDifficulty(questionDto.getDifficulty().toLowerCase());
+        problem.setTopic(questionDto.getTopic().toLowerCase());
         problem.setLeetcodeUrl(questionDto.getLeetcodeUrl());
 
         return problem;
@@ -147,9 +149,9 @@ public class QuestionService {
 
         QuestionDto questionDto = new QuestionDto();
 
-        questionDto.setTitle(problem.getTitle());
-        questionDto.setDifficulty(problem.getDifficulty());
-        questionDto.setTopic(problem.getTopic());
+        questionDto.setTitle(problem.getTitle().toLowerCase());
+        questionDto.setDifficulty(problem.getDifficulty().toLowerCase());
+        questionDto.setTopic(problem.getTopic().toLowerCase());
         questionDto.setLeetcodeUrl(problem.getLeetcodeUrl());
 
         return questionDto;
@@ -159,9 +161,9 @@ public class QuestionService {
 
         QuestionDto questionDto = new QuestionDto();
 
-        questionDto.setTitle(problem.getTitle());
-        questionDto.setDifficulty(problem.getDifficulty());
-        questionDto.setTopic(problem.getTopic());
+        questionDto.setTitle(problem.getTitle().toLowerCase());
+        questionDto.setDifficulty(problem.getDifficulty().toLowerCase());
+        questionDto.setTopic(problem.getTopic().toLowerCase());
         questionDto.setLeetcodeUrl(problem.getLeetcodeUrl());
         questionDto.setNotes(notes);
 

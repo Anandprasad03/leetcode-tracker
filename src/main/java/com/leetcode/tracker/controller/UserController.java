@@ -1,9 +1,6 @@
 package com.leetcode.tracker.controller;
 
-import com.leetcode.tracker.dto.AuthResponseDto;
-import com.leetcode.tracker.dto.LoginDto;
-import com.leetcode.tracker.dto.SignupDto;
-import com.leetcode.tracker.dto.UserResponseDto;
+import com.leetcode.tracker.dto.*;
 import com.leetcode.tracker.entity.User;
 import com.leetcode.tracker.service.UserService;
 import jakarta.validation.Valid;
@@ -48,6 +45,12 @@ public class UserController {
         return ResponseEntity.ok(user.getUsername());
     }
 
-
+    @GetMapping("/dashboard/stats")
+    public ResponseEntity<StatsDto> getDashboardStats(
+            @AuthenticationPrincipal UserDetails user
+    ){
+        StatsDto stats = userService.getStats(user);
+        return ResponseEntity.ok(stats);
+    }
 
 }
