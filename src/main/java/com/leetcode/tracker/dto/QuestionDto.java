@@ -19,4 +19,6 @@ public class QuestionDto {
 
     @NotBlank
     private String leetcodeUrl;
+
+    private String notes;
 }

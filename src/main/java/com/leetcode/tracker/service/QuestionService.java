@@ -1,4 +1,3 @@
-
 package com.leetcode.tracker.service;
 
 import com.leetcode.tracker.dto.QuestionDto;
@@ -11,10 +10,11 @@ import com.leetcode.tracker.repository.QuestionRepository;
 import com.leetcode.tracker.repository.UserQuestionRepository;
 import com.leetcode.tracker.repository.UserRepository;
 
-import org.aspectj.weaver.patterns.TypePatternQuestions;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -60,6 +60,7 @@ public class QuestionService {
         UserQuestion userQuestion = new UserQuestion();
         userQuestion.setUser(user);
         userQuestion.setProblem(problem);
+        userQuestion.setNotes(questionDto.getNotes());
 
         userQuestionRepository.save(userQuestion);
 
@@ -77,10 +78,58 @@ public class QuestionService {
         List<UserQuestion> userQuestions =
                 userQuestionRepository.findAllByUser(user);
 
-        return userQuestions.stream()
-                .map(userQuestion -> mapToDto(userQuestion.getProblem()))
-                .toList();
+        List<QuestionDto> questionDtos = new ArrayList<>();
+
+        for (UserQuestion userQuestion : userQuestions) {
+            QuestionDto dto = mapToUQDto(
+                    userQuestion.getProblem(),
+                    userQuestion.getNotes()
+            );
+
+            questionDtos.add(dto);
+        }
+
+        return questionDtos;
     }
+
+    @Transactional
+    public void deleteQuestion(String title, UserDetails userDetails) {
+
+        User user = userRepository.findByUsername(
+                userDetails.getUsername()
+        );
+
+        if (user == null) {
+            throw new ResourceNotFoundException("User not found");
+        }
+
+        Problem problem = questionRepository.findByTitle(title)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Question not found")
+                );
+
+        if (!userQuestionRepository.existsByUserAndProblem(user, problem)) {
+            throw new ResourceNotFoundException(
+                    "This question is not in your solved list"
+            );
+        }
+
+        userQuestionRepository.deleteByUserAndProblem(user, problem);
+    }
+
+    @Transactional
+    public void updateNotes(QuestionDto questionDto, UserDetails userDetails) {
+        User user = userRepository.findByUsername(userDetails.getUsername());
+        if (user == null) {
+            throw new ResourceNotFoundException("User not found");
+        }
+        String title = questionDto.getTitle();
+        Problem problem = questionRepository.findByTitle(title).get();
+        UserQuestion userQuestion = userQuestionRepository.findByUserAndProblem(user,problem);
+        userQuestion.setNotes(questionDto.getNotes());
+        userQuestionRepository.save(userQuestion);
+    }
+
 
     private Problem mapToProblem(QuestionDto questionDto) {
 
@@ -102,6 +151,19 @@ public class QuestionService {
         questionDto.setDifficulty(problem.getDifficulty());
         questionDto.setTopic(problem.getTopic());
         questionDto.setLeetcodeUrl(problem.getLeetcodeUrl());
+
+        return questionDto;
+    }
+
+    private QuestionDto mapToUQDto(Problem problem, String notes) {
+
+        QuestionDto questionDto = new QuestionDto();
+
+        questionDto.setTitle(problem.getTitle());
+        questionDto.setDifficulty(problem.getDifficulty());
+        questionDto.setTopic(problem.getTopic());
+        questionDto.setLeetcodeUrl(problem.getLeetcodeUrl());
+        questionDto.setNotes(notes);
 
         return questionDto;
     }

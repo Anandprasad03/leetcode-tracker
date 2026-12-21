@@ -9,4 +9,6 @@ import java.util.Optional;
 public interface QuestionRepository extends JpaRepository<Problem, Long> {
 
     Optional<Problem> findByLeetcodeUrl(String leetcodeUrl);
+
+    Optional<Problem> findByTitle(String title);
 }

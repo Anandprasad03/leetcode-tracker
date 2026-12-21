@@ -49,7 +49,7 @@ public class UserService {
 
         if (user == null) {
             throw new IncorrectPasswordException(
-                    "Invalid username or password"
+                    "Invalid username"
             );
         }
 

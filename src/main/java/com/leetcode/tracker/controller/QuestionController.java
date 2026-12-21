@@ -42,4 +42,23 @@ public class QuestionController {
                 questionService.getAllQuestions(userDetails.getUsername());
         return ResponseEntity.ok(questions);
     }
+
+    @DeleteMapping("/{title}")
+    public ResponseEntity<Void> deleteQuestion(
+            @PathVariable String title,
+            @AuthenticationPrincipal UserDetails userDetails) {
+
+        questionService.deleteQuestion(title, userDetails);
+
+        return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping
+    public ResponseEntity<QuestionDto> updateNotes(
+            @RequestBody QuestionDto questionDto,
+            @AuthenticationPrincipal UserDetails userDetails
+    ){
+        questionService.updateNotes(questionDto, userDetails);
+        return ResponseEntity.ok(questionDto);
+    }
 }

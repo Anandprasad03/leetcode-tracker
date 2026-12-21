@@ -1,7 +1,10 @@
+
 package com.leetcode.tracker.entity;
 
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 
@@ -12,9 +15,7 @@ import java.time.LocalDate;
 @Table(
         name = "user_questions",
         uniqueConstraints = {
-                @UniqueConstraint(
-                        columnNames = {"user_id", "problem_id"}
-                )
+                @UniqueConstraint(columnNames = {"user_id", "problem_id"})
         }
 )
 public class UserQuestion {
@@ -30,4 +31,7 @@ public class UserQuestion {
     @ManyToOne
     @JoinColumn(name = "problem_id", nullable = false)
     private Problem problem;
+
+    @Column(columnDefinition = "TEXT")
+    private String notes;
 }
