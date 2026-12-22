@@ -82,11 +82,7 @@ public class QuestionService {
         List<QuestionDto> questionDtos = new ArrayList<>();
 
         for (UserQuestion userQuestion : userQuestions) {
-            QuestionDto dto = mapToUQDto(
-                    userQuestion.getProblem(),
-                    userQuestion.getNotes()
-            );
-
+            QuestionDto dto = mapToUQDto(userQuestion);
             questionDtos.add(dto);
         }
 
@@ -157,15 +153,18 @@ public class QuestionService {
         return questionDto;
     }
 
-    private QuestionDto mapToUQDto(Problem problem, String notes) {
+    private QuestionDto mapToUQDto(UserQuestion userQuestion) {
+
+        Problem problem = userQuestion.getProblem();
 
         QuestionDto questionDto = new QuestionDto();
 
-        questionDto.setTitle(problem.getTitle().toLowerCase());
-        questionDto.setDifficulty(problem.getDifficulty().toLowerCase());
-        questionDto.setTopic(problem.getTopic().toLowerCase());
+        questionDto.setUserQuestionId(userQuestion.getId());
+        questionDto.setTitle(problem.getTitle());
+        questionDto.setDifficulty(problem.getDifficulty());
+        questionDto.setTopic(problem.getTopic());
         questionDto.setLeetcodeUrl(problem.getLeetcodeUrl());
-        questionDto.setNotes(notes);
+        questionDto.setNotes(userQuestion.getNotes());
 
         return questionDto;
     }

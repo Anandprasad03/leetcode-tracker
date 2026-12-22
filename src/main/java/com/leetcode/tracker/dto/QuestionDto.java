@@ -8,6 +8,8 @@ import lombok.Setter;
 @Setter
 public class QuestionDto {
 
+    private Long userQuestionId;
+
     @NotBlank
     private String title;
 
