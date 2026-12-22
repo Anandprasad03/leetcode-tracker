@@ -89,6 +89,33 @@ public class QuestionService {
         return questionDtos;
     }
 
+    public List<QuestionDto> getQuestionsByDifficulty(
+            String username,
+            String difficulty
+    ) {
+
+        User user = userRepository.findByUsername(username);
+
+        if (user == null) {
+            throw new ResourceNotFoundException("User not found");
+        }
+
+        List<UserQuestion> userQuestions =
+                userQuestionRepository.findAllByUserAndProblem_Difficulty(
+                        user,
+                        difficulty.toLowerCase()
+                );
+
+        List<QuestionDto> questionDtos = new ArrayList<>();
+
+        for (UserQuestion userQuestion : userQuestions) {
+            QuestionDto dto = mapToUQDto(userQuestion);
+            questionDtos.add(dto);
+        }
+
+        return questionDtos;
+    }
+
     @Transactional
     public void deleteQuestion(String title, UserDetails userDetails) {
         title=title.toLowerCase();

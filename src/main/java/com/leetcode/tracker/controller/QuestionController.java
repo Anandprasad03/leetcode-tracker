@@ -10,6 +10,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Locale;
 
 @RestController
 @RequestMapping("/api/questions")
@@ -60,5 +61,13 @@ public class QuestionController {
     ){
         questionService.updateNotes(questionDto, userDetails);
         return ResponseEntity.ok(questionDto);
+    }
+    @GetMapping("/{difficulty}")
+    public ResponseEntity<List<QuestionDto>> getQuestionsByDifficulty(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @PathVariable String difficulty) {
+        List<QuestionDto> questions =
+                questionService.getQuestionsByDifficulty(userDetails.getUsername(), difficulty);
+        return ResponseEntity.ok(questions);
     }
 }

@@ -16,6 +16,11 @@ public interface UserQuestionRepository
 
     List<UserQuestion> findAllByUser(User user);
 
+    List<UserQuestion> findAllByUserAndProblem_Difficulty(
+            User user,
+            String difficulty
+    );
+
     void deleteByUserAndProblem(User user, Problem problem);
 
     UserQuestion findByUserAndProblem(User user, Problem problem);
