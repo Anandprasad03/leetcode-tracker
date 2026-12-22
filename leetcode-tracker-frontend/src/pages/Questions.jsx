@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import axiosInstance from "../api/axiosInstance";
 import MainLayout from "../components/MainLayout";
+import { QuestionTableSkeleton } from "../components/Skeleton";
 
 function Questions() {
   const [questions, setQuestions] = useState([]);
@@ -293,9 +294,7 @@ function Questions() {
 
           {/* Questions Table */}
           {loading ? (
-            <p className="p-6 text-zinc-400">
-              Loading questions...
-            </p>
+            <QuestionTableSkeleton />
           ) : filteredQuestions.length === 0 ? (
             <p className="p-6 text-zinc-400">
               No questions found.
