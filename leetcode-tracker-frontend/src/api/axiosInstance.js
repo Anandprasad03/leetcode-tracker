@@ -1,7 +1,8 @@
+
 import axios from "axios";
 
 const axiosInstance = axios.create({
-  baseURL: "http://localhost:8080/api",
+  baseURL: "https://leetcode-tracker-1at4.onrender.com/api",
   headers: {
     "Content-Type": "application/json",
   },
